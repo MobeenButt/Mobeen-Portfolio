@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <linearGradient id="brand" x1="0" y1="1" x2=".94" y2="0">
+      <stop stop-color="#1a2779"/><stop offset="1" stop-color="#a976f6"/>
+    </linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="15" stdDeviation="19" flood-color="#061124" flood-opacity=".3"/>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#brand)"/>
+  <g opacity=".1" fill="none" stroke="white">
+    <ellipse cx="120" cy="54" rx="450" ry="290" transform="rotate(-40)" stroke-width="75"/>
+    <circle cx="770" cy="430" r="220" stroke-width="110"/>
+  </g>
+  <g filter="url(#shadow)" transform="rotate(-3 400 225)"><rect x="78" y="42" width="644" height="366" rx="20" fill="#101a32" opacity="1"/><circle cx="119" cy="82" r="15" fill="#9c83ff" opacity="1"/><path d="M112 82l5 5 10-11" stroke="white" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/><text x="145" y="91" font-size="25" fill="#fff" font-weight="700">SQL Engine</text><circle cx="632" cy="82" r="5" fill="#9c83ff" opacity="1"/>
+<circle cx="654" cy="82" r="5" fill="#9c83ff" opacity="0.75"/>
+<circle cx="676" cy="82" r="5" fill="#9c83ff" opacity="0.5"/><rect x="78" y="117" width="644" height="2" rx="8" fill="#233256" opacity="1"/><text x="119" y="182" font-size="28" fill="#b29afa" font-weight="650">SELECT</text><text x="249" y="182" font-size="28" fill="#fff" font-weight="650">id, name</text><text x="119" y="225" font-size="28" fill="#b29afa" font-weight="650">FROM</text><text x="221" y="225" font-size="28" fill="#83e7dd" font-weight="650">students;</text><rect x="117" y="259" width="329" height="119" rx="12" fill="#1b2c4b" opacity="1"/><rect x="117" y="259" width="329" height="43" rx="12" fill="#283964" opacity="1"/><text x="140" y="287" font-size="19" fill="#a5b8ea" font-weight="650">id</text><text x="222" y="287" font-size="19" fill="#a5b8ea" font-weight="650">name</text><path d="M199 260V378" stroke="#516291" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none"/><text x="140" y="329" font-size="18" fill="white" font-weight="650">01</text><text x="222" y="329" font-size="18" fill="white" font-weight="650">Ahmed</text><text x="140" y="360" font-size="18" fill="white" font-weight="650">02</text><text x="222" y="360" font-size="18" fill="white" font-weight="650">Sara</text></g><g filter="url(#shadow)" transform="rotate(5 400 225)"><path d="M489 298v51a101 42 0 0 0 202 0v-51" stroke="#362483" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#5d3be0"/><ellipse cx="590" cy="298" rx="101" ry="41" fill="#cdc3ff" stroke="#e8e1ff" stroke-width="4"/><circle cx="535" cy="351" r="6" fill="#f4edff" opacity="1"/><path d="M489 234v51a101 42 0 0 0 202 0v-51" stroke="#362483" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#7157ed"/><ellipse cx="590" cy="234" rx="101" ry="41" fill="#cdc3ff" stroke="#e8e1ff" stroke-width="4"/><circle cx="535" cy="287" r="6" fill="#f4edff" opacity="1"/><path d="M489 170v51a101 42 0 0 0 202 0v-51" stroke="#362483" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#9172ff"/><ellipse cx="590" cy="170" rx="101" ry="41" fill="#cdc3ff" stroke="#e8e1ff" stroke-width="4"/><circle cx="535" cy="223" r="6" fill="#f4edff" opacity="1"/></g>
+</svg>

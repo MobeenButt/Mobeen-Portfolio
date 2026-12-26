@@ -1,17 +1,17 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { ArrowRight, ArrowUpRight, ChevronDown, LockKeyhole, Search, X } from 'lucide-react'
-import { SiGithub } from 'react-icons/si'
+import { ArrowRight, ArrowUpRight, LockKeyhole, Search, X } from 'lucide-react'
+import { SiGithub, SiGitlab } from 'react-icons/si'
 import { projects, type Project } from '@/content'
-import { repositories } from '@/content/repositories'
 
-const github = 'https://github.com/MobeenButt/'
+const featuredProjects = projects.filter(project => project.featured)
+const otherProjects = projects.filter(project => !project.featured)
 const categories = ['All', ...new Set(projects.map(project => project.category))]
 
 function Cover({ project }: { project: Project }) {
   return (
     <img className="project-cover" width="800" height="450" alt={`${project.title} concept illustration`}
-      loading={project.featured ? 'eager' : 'lazy'}
-      src={`/images/${project.id}.${project.imageFormat ?? 'svg'}`} />
+      loading="lazy"
+      src={`/images/projects/${project.id}.${project.imageFormat ?? 'svg'}`} />
   )
 }
 
@@ -22,7 +22,7 @@ function ProjectCard({ project, onSelect }: { project: Project; onSelect: () => 
       <div className="card-copy">
         <div className="card-meta">
           {project.category}
-          {!project.repo && <span><LockKeyhole size={12} /> Private</span>}
+          {!project.sourceUrl && <span><LockKeyhole size={12} /> Private</span>}
         </div>
         <h3>
           <button onClick={onSelect} aria-haspopup="dialog">
@@ -55,7 +55,7 @@ function ProjectDialog({ project, onClose }: { project: Project; onClose: () => 
       }}>
       <div className="dialog-body">
         <div className="dialog-top">
-          <span>{project.category} {project.repo ? ' / Public' : ' / Private project'}</span>
+          <span>{project.category} {project.sourceUrl ? ' / Public' : ' / Private project'}</span>
           <button className="icon-btn" onClick={onClose} aria-label="Close details"><X size={21} /></button>
         </div>
         <Cover project={project} />
@@ -74,9 +74,10 @@ function ProjectDialog({ project, onClose }: { project: Project; onClose: () => 
                 Live Demo <ArrowUpRight size={17} />
               </a>
             )}
-            {project.repo ? (
-              <a className="btn secondary" href={github + project.repo} target="_blank" rel="noreferrer">
-                <SiGithub size={18} /> View Source
+            {project.sourceUrl ? (
+              <a className="btn secondary" href={project.sourceUrl} target="_blank" rel="noreferrer">
+                {project.sourceUrl.startsWith('https://gitlab.com/') ? <SiGitlab size={18} /> : <SiGithub size={18} />}
+                View Source
               </a>
             ) : (
               <a className="btn secondary" href={`/contact/?project=${project.id}`}>
@@ -95,15 +96,12 @@ export function Projects({ featured = false }: { featured?: boolean }) {
   const [category, setCategory] = useState('All')
   const [search, setSearch] = useState('')
   const query = search.trim().toLowerCase()
-  const visible = projects.filter(project => {
-    if (featured) return project.featured
+  // The full gallery leads with the work that isn't already on the home page.
+  const visible = featured ? featuredProjects : [...otherProjects, ...featuredProjects].filter(project => {
     if (category !== 'All' && project.category !== category) return false
-    return [project.title, project.category, project.description, ...project.details, ...project.tech, project.repo]
+    return [project.title, project.category, project.description, ...project.details, ...project.tech]
       .join(' ').toLowerCase().includes(query)
   })
-  const archive = category === 'All' && !featured
-    ? repositories.filter(repo => `${repo.name} ${repo.language}`.toLowerCase().includes(query))
-    : []
 
   return (
     <section id="projects" className={featured ? 'featured block-section' : 'page project-page'}>
@@ -128,7 +126,7 @@ export function Projects({ featured = false }: { featured?: boolean }) {
                   value={search} onChange={event => setSearch(event.target.value)} />
               </label>
             </div>
-            <p className="sr-only" role="status">{visible.length} projects and {archive.length} other repositories</p>
+            <p className="sr-only" role="status">{visible.length} projects</p>
           </>
         )}
         {visible.length > 0 && (
@@ -138,25 +136,16 @@ export function Projects({ featured = false }: { featured?: boolean }) {
             ))}
           </div>
         )}
-        {!visible.length && !archive.length && (
+        {!visible.length && (
           <div className="empty panel">
             <p>No projects match this search.</p>
             <button className="text-link" onClick={() => { setCategory('All'); setSearch('') }}>Clear filters</button>
           </div>
         )}
-        {archive.length > 0 && (
-          <details className="archive panel" key={query ? 'search' : 'all'} open={!!query}>
-            <summary>More public repositories ({archive.length}) <ChevronDown size={20} /></summary>
-            <ul>
-              {archive.map(repo => (
-                <li key={repo.name}>
-                  <a href={github + repo.name} target="_blank" rel="noreferrer">
-                    {repo.name} <span>{repo.language} <ArrowUpRight size={16} /></span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </details>
+        {featured && (
+          <div className="gallery-link">
+            <a href="/projects/" className="btn secondary">Explore more projects <ArrowRight size={17} /></a>
+          </div>
         )}
       </div>
       {selected && <ProjectDialog project={selected} onClose={() => setSelected(null)} />}

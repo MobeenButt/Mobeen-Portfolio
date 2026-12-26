@@ -41,12 +41,12 @@ export interface ExperienceEntry {
 export interface Project {
   id: string
   title: string
-  category: 'AI & ML' | 'Full Stack' | 'Mobile' | 'Systems' | 'Desktop' | 'Frontend'
+  category: 'AI & ML' | 'Full Stack' | 'Mobile' | 'Systems' | 'Desktop' | 'Frontend' | 'DSA'
   description: string
   details: string[]
   tech: string[]
-  /** Omit the repository name for private projects. */
-  repo?: string
+  /** Omit the source URL for private projects. */
+  sourceUrl?: string
   liveUrl?: string
   featured?: boolean
   imageFormat?: 'svg' | 'webp'

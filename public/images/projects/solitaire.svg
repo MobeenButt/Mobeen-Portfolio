@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <linearGradient id="brand" x1="0" y1="1" x2=".94" y2="0">
+      <stop stop-color="#043733"/><stop offset="1" stop-color="#0bb589"/>
+    </linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="15" stdDeviation="19" flood-color="#061124" flood-opacity=".3"/>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#brand)"/>
+  <g opacity=".1" fill="none" stroke="white">
+    <ellipse cx="120" cy="54" rx="450" ry="290" transform="rotate(-40)" stroke-width="75"/>
+    <circle cx="770" cy="430" r="220" stroke-width="110"/>
+  </g>
+  <g transform="translate(128 104) rotate(-23 100 148)" filter="url(#shadow)">
+<rect x="0" y="0" width="200" height="296" rx="18" fill="#ffffff" opacity="1"/>
+<text x="17" y="47" font-size="39" fill="#111e37" font-weight="700">A</text>
+<text x="17" y="80" font-size="34" fill="#111e37" font-weight="650">♠</text>
+<text x="100" y="188" text-anchor="middle" font-family="Segoe UI Symbol, sans-serif" font-size="124" fill="#111e37">♠</text>
+<g transform="rotate(180 100 148)"><text x="17" y="47" font-size="39" fill="#111e37" font-weight="700">A</text><text x="17" y="80" font-size="34" fill="#111e37" font-weight="650">♠</text></g>
+</g><g transform="translate(238 74) rotate(-9 100 148)" filter="url(#shadow)">
+<rect x="0" y="0" width="200" height="296" rx="18" fill="#ffffff" opacity="1"/>
+<text x="17" y="47" font-size="39" fill="#df3155" font-weight="700">A</text>
+<text x="17" y="80" font-size="34" fill="#df3155" font-weight="650">♥</text>
+<text x="100" y="188" text-anchor="middle" font-family="Segoe UI Symbol, sans-serif" font-size="124" fill="#df3155">♥</text>
+<g transform="rotate(180 100 148)"><text x="17" y="47" font-size="39" fill="#df3155" font-weight="700">A</text><text x="17" y="80" font-size="34" fill="#df3155" font-weight="650">♥</text></g>
+</g><g transform="translate(347 68) rotate(5 100 148)" filter="url(#shadow)">
+<rect x="0" y="0" width="200" height="296" rx="18" fill="#ffffff" opacity="1"/>
+<text x="17" y="47" font-size="39" fill="#111e37" font-weight="700">A</text>
+<text x="17" y="80" font-size="34" fill="#111e37" font-weight="650">♣</text>
+<text x="100" y="188" text-anchor="middle" font-family="Segoe UI Symbol, sans-serif" font-size="124" fill="#111e37">♣</text>
+<g transform="rotate(180 100 148)"><text x="17" y="47" font-size="39" fill="#111e37" font-weight="700">A</text><text x="17" y="80" font-size="34" fill="#111e37" font-weight="650">♣</text></g>
+</g><g transform="translate(457 90) rotate(19 100 148)" filter="url(#shadow)">
+<rect x="0" y="0" width="200" height="296" rx="18" fill="#ffffff" opacity="1"/>
+<text x="17" y="47" font-size="39" fill="#df3155" font-weight="700">A</text>
+<text x="17" y="80" font-size="34" fill="#df3155" font-weight="650">♦</text>
+<text x="100" y="188" text-anchor="middle" font-family="Segoe UI Symbol, sans-serif" font-size="124" fill="#df3155">♦</text>
+<g transform="rotate(180 100 148)"><text x="17" y="47" font-size="39" fill="#df3155" font-weight="700">A</text><text x="17" y="80" font-size="34" fill="#df3155" font-weight="650">♦</text></g>
+</g>
+</svg>

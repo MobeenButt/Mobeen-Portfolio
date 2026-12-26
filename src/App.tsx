@@ -8,6 +8,7 @@ import { Experience } from '@/components/sections/Experience'
 import { Footer } from '@/components/sections/Footer'
 import { Hero } from '@/components/sections/Hero'
 import { Projects } from '@/components/sections/Projects'
+import { Services } from '@/components/sections/Services'
 import { Skills } from '@/components/sections/Skills'
 import { currentPage } from '@/content/nav'
 import { ThemeProvider } from '@/providers/theme-provider'
@@ -31,6 +32,7 @@ function Home() {
       <Experience />
       <Projects featured />
       <Certifications />
+      <Services />
     </>
   )
 }

@@ -1,6 +1,6 @@
 import { ArrowUpRight, Check, Copy, Mail, MapPin } from 'lucide-react'
 import { useEffect, useState, type FormEvent } from 'react'
-import { profile, projects } from '@/content'
+import { profile, projects, services } from '@/content'
 import { Availability, SocialLinks } from '../social-links'
 
 const timeFormat = new Intl.DateTimeFormat('en-US', {
@@ -17,8 +17,9 @@ function LocalTime() {
 }
 
 export function Contact() {
-  const projectId = new URLSearchParams(window.location.search).get('project')
-  const project = projects.find(item => item.id === projectId)
+  const params = new URLSearchParams(window.location.search)
+  const project = projects.find(item => item.id === params.get('project'))
+  const service = services.find(item => item.id === params.get('service'))
   const [copyStatus, setCopyStatus] = useState('')
   const [submitted, setSubmitted] = useState(false)
 
@@ -72,7 +73,7 @@ export function Contact() {
           <h2>Write a message</h2>
           <label>Your name<input type="text" name="name" placeholder="Full name" autoComplete="name" maxLength={80} required /></label>
           <label>Email address<input type="email" name="email" placeholder="you@example.com" autoComplete="email" maxLength={120} required /></label>
-          <label>Subject<input type="text" name="subject" defaultValue={project?.title}
+          <label>Subject<input type="text" name="subject" defaultValue={project?.title ?? service?.title}
             placeholder="What would you like to discuss?" maxLength={120} required /></label>
           <label>Message<textarea rows={5} placeholder="Tell me a little more…" name="message" maxLength={1200} required /></label>
           <button className="btn primary" type="submit">Open email draft <ArrowUpRight size={18} /></button>

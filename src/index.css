@@ -271,7 +271,7 @@ p { color: var(--muted); }
 }
 .section-title { margin-bottom: 28px; }
 .page { padding: clamp(55px, 6vw, 92px) 0; }
-.project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 1.85vw, 28px); }
+.project-grid, .services-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 1.85vw, 28px); }
 .project-card {
   overflow: hidden; position: relative; display: flex; flex-direction: column;
   transition: border-color .25s, transform .25s, box-shadow .25s;
@@ -347,6 +347,23 @@ p { color: var(--muted); }
 .credentials h3 { font-size: 1.07rem; }
 .credentials p { font-size: .9rem; margin-top: 6px; }
 .credentials .text-link { margin-top: 8px; font-size: .85rem; }
+
+/* Services */
+.services-grid { margin-top: 28px; }
+.service-card {
+  --glow: var(--ember);
+  position: relative; display: flex; flex-direction: column; align-items: start;
+  padding: clamp(20px, 2.2vw, 32px);
+  background: radial-gradient(ellipse at top left, rgb(var(--glow) / .16), transparent 65%), var(--panel);
+  transition: border-color .2s, transform .2s;
+}
+.service-card:nth-child(2) { --glow: var(--rose); }
+.service-card:nth-child(3) { --glow: var(--violet); }
+.service-card > svg { color: color-mix(in srgb, rgb(var(--glow)) 55%, var(--text)); margin-bottom: 24px; }
+.service-card p { margin: 12px 0 24px; font-size: .94rem; }
+.service-card .text-link { margin-top: auto; }
+.service-card .text-link::after { content: ''; position: absolute; inset: 0; }
+.service-card:is(:hover, :focus-within) { border-color: var(--link); transform: translateY(-3px); }
 
 /* Contact */
 .contact-layout { display: grid; grid-template-columns: 1fr 1.07fr; gap: 7%; }
@@ -450,6 +467,9 @@ kbd { font: inherit; font-size: .8rem; border: 1px solid var(--line-strong); bor
   .site-nav a[aria-current]::after { display: none; }
 }
 @media (max-width: 800px) {
+  .services-grid { grid-template-columns: 1fr; margin-top: 22px; gap: 16px; }
+  .service-card > svg { margin-bottom: 16px; }
+  .service-card p { margin: 10px 0 18px; }
   .hero .btn { padding-inline: 14px; font-size: .88rem; gap: 8px; }
   .hero .actions { gap: 10px; }
   .block-section { padding: 50px 0; }

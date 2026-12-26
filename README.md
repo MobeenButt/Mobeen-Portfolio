@@ -1,174 +1,47 @@
 # Mobeen Butt — Developer Portfolio
 
-> A fast, accessible, and immersive portfolio for a full-stack developer building web applications and AI-powered solutions.
+[Portfolio](https://mobeenbutt.dev/) · [GitHub](https://github.com/MobeenButt) · [LinkedIn](https://www.linkedin.com/in/mobeen-butt/) · [Email](mailto:mobeen914butt@gmail.com)
 
-[![Live portfolio](https://img.shields.io/badge/Live%20Portfolio-mobeenbutt.dev-8b5cf6?style=for-the-badge&logo=googlechrome&logoColor=white)](https://mobeenbutt.dev)
-[![React](https://img.shields.io/badge/React-19-61dafb?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-8-646cff?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
+A responsive React and TypeScript portfolio built with Vite. The default dark theme uses deep navy and soft ice blue. Visitors can switch to a light theme, and the site remembers their choice locally.
 
-## Overview
+## Local development
 
-This portfolio presents Mobeen Butt's experience, technical skills, projects, certifications, and contact information through a responsive glassmorphism interface. It combines a dark visual system with subtle motion, smooth navigation, and a content-driven architecture that makes personal updates straightforward.
+With Node.js 22.13 or newer installed, run these commands from the repository root.
 
-The site is built with React and TypeScript, styled with Tailwind CSS, and bundled with Vite for a quick development experience and optimized production output.
-
-## Highlights
-
-- Responsive portfolio experience across mobile, tablet, and desktop
-- Dark glassmorphism design with electric cyan, violet, and rose gradients
-- Animated hero section with role typewriter and local-time greeting
-- Smooth scrolling powered by Lenis
-- Scroll-aware navigation and mobile menu
-- Command palette for quick section and social-link navigation
-- Project filtering and expandable project details
-- Accessible focus states, semantic controls, and reduced-motion support
-- Interactive tilt, magnetic, reveal, marquee, and gradient effects
-- Lazy-loaded command palette to reduce the initial JavaScript payload
-- Rendering containment for below-the-fold sections
-- SEO-ready metadata, Open Graph tags, robots.txt, sitemap, and structured person data
-
-## Technology
-
-### Core
-
-- React 19
-- TypeScript
-- Vite
-- Tailwind CSS
-
-### UI and interaction
-
-- Framer Motion
-- Lenis
-- Lucide React
-- React Icons
-- `cmdk`
-- Class Variance Authority
-- Tailwind Merge
-
-## Project structure
-
-```text
-src/
-├── App.tsx                  # Application composition and providers
-├── index.css                # Design tokens, glass surfaces, utilities, and motion styles
-├── components/
-│   ├── Header.tsx           # Responsive navigation and brand control
-│   ├── command-palette.tsx  # Lazy-loaded keyboard navigation
-│   ├── sections/            # Portfolio sections
-│   └── ui/                  # Reusable UI primitives
-├── content/                 # Portfolio data and shared types
-├── hooks/                   # Scroll and accessibility-related hooks
-├── lib/                     # Shared utilities and smooth scrolling
-└── providers/               # Theme and application providers
-```
-
-Content is intentionally separated from presentation. Update the files in `src/content/` to change profile information, navigation, skills, projects, experience, certifications, or statistics.
-
-## Getting started
-
-### Requirements
-
-- Node.js 20 or newer
-- npm 10 or newer
-
-### Install
-
-```bash
-npm install
-```
-
-### Start the development server
-
-```bash
+```sh
+npm ci
 npm run dev
 ```
 
-Vite will print the local development URL in the terminal.
+Open the URL printed by Vite. Use `npm run lint` for ESLint, `npm run build` to type-check and build all three pages, and `npm run preview` to inspect the static build.
 
-### Create a production build
+## Pages
 
-```bash
-npm run build
-```
+| Path | Contents |
+| --- | --- |
+| `/` | Introduction, featured projects, biography, skills, experience and certifications |
+| `/projects/` | Searchable project cards, category filters, project details and a public repository index |
+| `/contact/` | Contact details, local time in Lahore, social profiles and an email draft form |
 
-### Preview the production build
+Use Ctrl+K or Cmd+K to open quick navigation. Escape closes the menu or project details. The interface follows the visitor’s reduced-motion setting.
 
-```bash
-npm run preview
-```
+The contact form validates the fields and opens a draft in the visitor’s email app using `mailto:`. The visitor sends the message there. The site has no mail server and stores no form submissions. An inquiry from a private project passes its project ID in the URL to prefill the subject.
 
-### Run lint checks
+## Content updates
 
-```bash
-npm run lint
-```
-
-## Customization
-
-### Personal information
-
-Edit [`src/content/profile.ts`](./src/content/profile.ts) for:
-
-- Name and initials
-- Professional roles
-- Introduction and biography
-- Location and timezone
-- Availability status
-- Resume link
-- Social profiles
-
-### Portfolio content
-
-The remaining content modules are organized by purpose:
-
-- [`src/content/projects.ts`](./src/content/projects.ts)
-- [`src/content/experience.ts`](./src/content/experience.ts)
-- [`src/content/skills.ts`](./src/content/skills.ts)
-- [`src/content/certifications.ts`](./src/content/certifications.ts)
-- [`src/content/stats.ts`](./src/content/stats.ts)
-- [`src/content/nav.ts`](./src/content/nav.ts)
-
-### Theme
-
-The shared visual system lives in [`src/index.css`](./src/index.css). Update the CSS variables for backgrounds, text, glass surfaces, borders, shadows, and aurora accents. The gradient stops are also exposed through [`src/content/theme.ts`](./src/content/theme.ts).
-
-## Performance and accessibility
-
-The application is designed to keep the visual experience rich without making the initial page unnecessarily heavy:
-
-- The command palette is loaded only when requested.
-- Scroll state updates are coalesced with `requestAnimationFrame`.
-- Section navigation uses `IntersectionObserver` instead of repeated layout reads.
-- Distant sections use `content-visibility: auto` where supported.
-- Reduced-motion preferences disable or simplify motion-heavy interactions.
-- Decorative backgrounds and cursor effects do not affect semantic content.
-- Production assets are generated through Vite's optimized build pipeline.
+- Edit [profile.ts](src/content/profile.ts) for the biography, contact information, location, availability and social links.
+- Edit [projects.ts](src/content/projects.ts) for project descriptions, technical details and stacks. Set `featured: true` to include a project on the homepage. Set `repo` to a public GitHub repository name or omit it for a private project. All descriptions are visible to visitors, including summaries of private work.
+- Place each conceptual cover in [public/images](public/images) using the project ID as its filename. SVG is the default. Set `imageFormat` to `webp` for WebP covers.
+- Keep additional public repositories in [repositories.ts](src/content/repositories.ts). The index lists their names and primary languages or fork status.
+- Maintain [skills](src/content/skills.ts), [experience](src/content/experience.ts), [certifications](src/content/certifications.ts) and [navigation](src/content/nav.ts) in their respective files.
+- Adjust theme tokens, typography, component styles and responsive breakpoints in [index.css](src/index.css). The browser loads Inter from the bundled Fontsource package.
 
 ## Deployment
 
-The project produces a static `dist/` directory and can be deployed to any static hosting provider.
+Publish the contents of `dist/` at the domain root. Vite creates separate HTML entry points for the homepage, project gallery and contact page. A static host with directory indexes can serve them directly.
 
-Recommended build settings:
-
-```text
-Build command: npm run build
-Output directory: dist
-```
-
-This works with platforms such as Vercel, Netlify, GitHub Pages, Cloudflare Pages, and any server capable of serving static files.
-
-## Author
-
-**Mobeen Butt**
-
-Full-Stack Developer — MERN, .NET, and AI integrations
-
-- GitHub: [github.com/mobeenbutt](https://github.com/mobeenbutt)
-- LinkedIn: [linkedin.com/in/mobeen-butt](https://www.linkedin.com/in/mobeen-butt/)
-- Email: [mobeen914butt@gmail.com](mailto:mobeen914butt@gmail.com)
+When changing domains, update the HTML metadata, [sitemap](public/sitemap.xml) and [robots.txt](public/robots.txt).
 
 ## License
 
-This repository is a personal portfolio project. Contact the author before reusing its branding, personal information, or portfolio content.
+This repository is a personal portfolio project. Contact the author before reusing its branding, personal information or portfolio content.

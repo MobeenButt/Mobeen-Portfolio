@@ -1,191 +1,74 @@
-import { AnimatePresence, motion } from 'framer-motion'
-import { Code2, Command, Menu, X } from 'lucide-react'
-import { useEffect, useMemo, useState } from 'react'
+import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import { navItems, profile } from '@/content'
+import type { Page } from '@/content/nav'
 import { useScrollSpy } from '@/hooks/use-scroll-spy'
-import { scrollToSection, scrollToTop } from '@/lib/smooth-scroll'
-import { cn } from '@/lib/utils'
-import { Magnetic } from './magnetic'
-import { StatusPill } from './status-pill'
-import { ThemeToggle } from './theme-toggle'
+import { useTheme } from '@/hooks/use-theme'
 
-function openPalette() {
-  window.dispatchEvent(new CustomEvent('open-command-palette'))
-}
+const sections = navItems.filter(item => item.id !== 'contact')
+const sectionIds = [...sections.map(item => item.id), 'certifications']
 
-export function Header() {
-  const [scrolled, setScrolled] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
-  const ids = useMemo(() => navItems.map((i) => i.id), [])
-  const active = useScrollSpy(ids)
+export function Header({ page }: { page: Page }) {
+  const [open, setOpen] = useState(false)
+  const menu = useRef<HTMLButtonElement>(null)
+  const header = useRef<HTMLElement>(null)
+  const section = useScrollSpy(sectionIds)
+  const active = page === 'home' ? section : page
+  const { theme, toggleTheme } = useTheme()
 
   useEffect(() => {
-    let frame = 0
-    const onScroll = () => {
-      if (frame) return
-      frame = requestAnimationFrame(() => {
-        setScrolled((current) => {
-          const next = window.scrollY > 24
-          return current === next ? current : next
-        })
-        frame = 0
-      })
+    if (!open) return
+    header.current?.querySelector<HTMLAnchorElement>('nav a')?.focus({ preventScroll: true })
+    function dismiss(event: Event) {
+      if (!header.current?.contains(event.target as Node)) setOpen(false)
     }
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
+    function escape(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setOpen(false)
+        menu.current?.focus()
+      }
+    }
+    document.addEventListener('focusin', dismiss)
+    document.addEventListener('pointerdown', dismiss)
+    document.addEventListener('keydown', escape)
     return () => {
-      window.removeEventListener('scroll', onScroll)
-      cancelAnimationFrame(frame)
+      document.removeEventListener('focusin', dismiss)
+      document.removeEventListener('pointerdown', dismiss)
+      document.removeEventListener('keydown', escape)
     }
-  }, [])
-
-  const go = (id: string) => {
-    scrollToSection(id)
-    setMenuOpen(false)
-  }
+  }, [open])
 
   return (
-    <>
-      <header
-        className={cn(
-          'fixed inset-x-0 top-0 z-50 transition-all duration-300',
-          scrolled ? 'py-2' : 'py-3 sm:py-4',
-        )}
-      >
-        <nav
-          className={cn(
-            'container flex items-center justify-between rounded-full px-3 transition-all duration-300 sm:px-4',
-            scrolled ? 'glass-strong py-2 shadow-card' : 'py-2',
-          )}
-        >
-          {/* Brand navigation */}
-          <Magnetic strength={0.25}>
-            <button
-              type="button"
-              onClick={scrollToTop}
-              className="group flex items-center gap-3 rounded-2xl py-1 pr-3 transition-colors hover:bg-card"
-              aria-label="Back to top"
-            >
-              <span className="relative grid h-10 w-10 place-items-center overflow-hidden rounded-xl bg-aurora-gradient text-white shadow-glow-sm transition-transform duration-300 group-hover:scale-105">
-                <span className="absolute inset-[2px] rounded-[10px] border border-white/35 bg-black/20" />
-                <Code2 size={21} strokeWidth={2.25} className="relative" aria-hidden />
-              </span>
-              <span className="hidden text-left sm:block">
-                <span className="block font-display text-sm font-semibold leading-tight">
-                  {profile.name}
-                </span>
-                <span className="mt-0.5 block font-mono text-[9px] uppercase tracking-[0.18em] text-faint-foreground">
-                  {profile.role}
-                </span>
-              </span>
-            </button>
-          </Magnetic>
-
-          {/* Desktop nav */}
-          <div className="hidden items-center gap-1 md:flex">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => go(item.id)}
-                className={cn(
-                  'relative rounded-full px-3 py-1.5 text-sm transition-colors',
-                  active === item.id ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
-                )}
-              >
-                {item.label}
-                {active === item.id && (
-                  <motion.span
-                    layoutId="nav-active"
-                    className="absolute inset-0 -z-10 rounded-full bg-card-strong"
-                    transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-                  />
-                )}
-              </button>
-            ))}
-          </div>
-
-          {/* Right cluster */}
-          <div className="flex items-center gap-2">
-            <StatusPill available={profile.available} className="hidden lg:inline-flex" />
-            <button
-              type="button"
-              onClick={openPalette}
-              className="hidden items-center gap-2 rounded-full glass px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground sm:inline-flex"
-              aria-label="Open command palette"
-            >
-              <Command size={13} />
-              <kbd className="font-sans">⌘K</kbd>
-            </button>
-            <ThemeToggle />
-            <button
-              type="button"
-              onClick={() => setMenuOpen(true)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full glass text-muted-foreground hover:text-foreground md:hidden"
-              aria-label="Open menu"
-            >
-              <Menu size={18} />
-            </button>
-          </div>
+    <header className="topbar" ref={header}>
+      <div className="wrap topbar-row">
+        <a href="/#home" aria-label={`${profile.name} home`} className="brand" onClick={() => setOpen(false)}>
+          <svg viewBox="0 0 68 36" width="65" height="36" fill="currentColor" aria-hidden="true">
+            <path d="M1 33V3h7.5l9 14 9-14H34v30h-7.5V15l-9 13.5L8.5 15v18z" />
+            <path fillRule="evenodd" d="M38 3h12c7.5 0 11 3.3 11 8 0 3-1.5 5.1-4 6.3 3.6 1.1 5.4 3.6 5.4 7 0 5.6-4.6 8.7-11.6 8.7H38zm7.3 6.2v5.6h4.4c2.6 0 4-1 4-2.8s-1.4-2.8-4-2.8zm0 11.3v6.3h5c3 0 4.6-1.2 4.6-3.2s-1.6-3.1-4.6-3.1z" transform="translate(-2)" />
+            <circle cx="65" cy="30" r="3" fill="var(--blue)" />
+          </svg>
+        </a>
+        <nav id="navigation" aria-label="Main" className={open ? 'site-nav open' : 'site-nav'}>
+          {sections.map(item => (
+            <a key={item.id} href={item.href} onClick={() => setOpen(false)}
+              aria-current={active === item.id ? 'location' : undefined}>
+              {item.label}
+            </a>
+          ))}
         </nav>
-      </header>
-
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            className="fixed inset-0 z-[70] md:hidden"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          >
-            <div
-              className="absolute inset-0 bg-black/50 backdrop-blur-sm"
-              onClick={() => setMenuOpen(false)}
-            />
-            <motion.div
-              initial={{ y: -20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: -20, opacity: 0 }}
-              transition={{ duration: 0.25, ease: 'easeOut' }}
-              className="absolute inset-x-3 top-3 overflow-hidden rounded-3xl glass-strong p-4 shadow-card"
-            >
-              <div className="mb-4 flex items-center justify-between">
-                <span className="font-display font-semibold">Menu</span>
-                <button
-                  type="button"
-                  onClick={() => setMenuOpen(false)}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full glass"
-                  aria-label="Close menu"
-                >
-                  <X size={18} />
-                </button>
-              </div>
-              <div className="flex flex-col">
-                {navItems.map((item, i) => (
-                  <motion.button
-                    key={item.id}
-                    type="button"
-                    onClick={() => go(item.id)}
-                    initial={{ opacity: 0, x: -12 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.04 * i }}
-                    className={cn(
-                      'flex items-center justify-between rounded-2xl px-4 py-3 text-left text-lg font-medium transition-colors hover:bg-card',
-                      active === item.id ? 'text-foreground' : 'text-muted-foreground',
-                    )}
-                  >
-                    {item.label}
-                    <span className="font-mono text-xs text-faint-foreground">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                  </motion.button>
-                ))}
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+        <div className="topbar-actions">
+          <button className="icon-btn" onClick={toggleTheme} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}>
+            {theme === 'dark' ? <Sun size={21} /> : <Moon size={21} />}
+          </button>
+          <a className="btn nav-contact" href="/contact/" aria-current={page === 'contact' ? 'page' : undefined}>
+            Let’s Talk <ArrowUpRight size={17} />
+          </a>
+          <button className="icon-btn mobile-toggle" ref={menu} aria-expanded={open}
+            aria-controls="navigation" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
+      </div>
+    </header>
   )
 }

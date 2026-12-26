@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <linearGradient id="brand" x1="0" y1="1" x2=".94" y2="0">
+      <stop stop-color="#0c1d40"/><stop offset="1" stop-color="#5a49c8"/>
+    </linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="15" stdDeviation="19" flood-color="#061124" flood-opacity=".3"/>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#brand)"/>
+  <g opacity=".1" fill="none" stroke="white">
+    <ellipse cx="120" cy="54" rx="450" ry="290" transform="rotate(-40)" stroke-width="75"/>
+    <circle cx="770" cy="430" r="220" stroke-width="110"/>
+  </g>
+  <g filter="url(#shadow)" transform="rotate(-4 400 225)"><rect x="88" y="49" width="624" height="352" rx="23" fill="#101f44" opacity="1"/><text x="137" y="110" font-size="28" fill="#fff" font-weight="650">Distributed ALS</text><text x="138" y="144" font-size="17" fill="#b7c7f3" font-weight="450">Matrix factorization</text><rect x="139" y="178" width="25" height="25" rx="5" fill="#64dbff" opacity="0.2"/>
+<rect x="171" y="178" width="25" height="25" rx="5" fill="#64dbff" opacity="0.38"/>
+<rect x="203" y="178" width="25" height="25" rx="5" fill="#64dbff" opacity="0.45"/>
+<rect x="235" y="178" width="25" height="25" rx="5" fill="#64dbff" opacity="0.9"/>
+<rect x="267" y="178" width="25" height="25" rx="5" fill="#64dbff" opacity="0.7"/>
+<rect x="299" y="178" width="25" height="25" rx="5" fill="#64dbff" opacity="0.2"/>
+<rect x="139" y="210" width="25" height="25" rx="5" fill="#64dbff" opacity="0.9"/>
+<rect x="171" y="210" width="25" height="25" rx="5" fill="#64dbff" opacity="0.45"/>
+<rect x="203" y="210" width="25" height="25" rx="5" fill="#64dbff" opacity="0.38"/>
+<rect x="235" y="210" width="25" height="25" rx="5" fill="#64dbff" opacity="0.2"/>
+<rect x="267" y="210" width="25" height="25" rx="5" fill="#64dbff" opacity="0.7"/>
+<rect x="299" y="210" width="25" height="25" rx="5" fill="#64dbff" opacity="0.9"/>
+<rect x="139" y="242" width="25" height="25" rx="5" fill="#64dbff" opacity="0.38"/>
+<rect x="171" y="242" width="25" height="25" rx="5" fill="#64dbff" opacity="0.9"/>
+<rect x="203" y="242" width="25" height="25" rx="5" fill="#64dbff" opacity="0.2"/>
+<rect x="235" y="242" width="25" height="25" rx="5" fill="#64dbff" opacity="0.45"/>
+<rect x="267" y="242" width="25" height="25" rx="5" fill="#64dbff" opacity="0.7"/>
+<rect x="299" y="242" width="25" height="25" rx="5" fill="#64dbff" opacity="0.38"/>
+<rect x="139" y="274" width="25" height="25" rx="5" fill="#64dbff" opacity="0.7"/>
+<rect x="171" y="274" width="25" height="25" rx="5" fill="#64dbff" opacity="0.7"/>
+<rect x="203" y="274" width="25" height="25" rx="5" fill="#64dbff" opacity="0.7"/>
+<rect x="235" y="274" width="25" height="25" rx="5" fill="#64dbff" opacity="0.7"/>
+<rect x="267" y="274" width="25" height="25" rx="5" fill="#64dbff" opacity="0.7"/>
+<rect x="299" y="274" width="25" height="25" rx="5" fill="#64dbff" opacity="0.7"/>
+<rect x="139" y="306" width="25" height="25" rx="5" fill="#64dbff" opacity="0.45"/>
+<rect x="171" y="306" width="25" height="25" rx="5" fill="#64dbff" opacity="0.2"/>
+<rect x="203" y="306" width="25" height="25" rx="5" fill="#64dbff" opacity="0.9"/>
+<rect x="235" y="306" width="25" height="25" rx="5" fill="#64dbff" opacity="0.38"/>
+<rect x="267" y="306" width="25" height="25" rx="5" fill="#64dbff" opacity="0.7"/>
+<rect x="299" y="306" width="25" height="25" rx="5" fill="#64dbff" opacity="0.45"/>
+<rect x="139" y="338" width="25" height="25" rx="5" fill="#64dbff" opacity="0.2"/>
+<rect x="171" y="338" width="25" height="25" rx="5" fill="#64dbff" opacity="0.38"/>
+<rect x="203" y="338" width="25" height="25" rx="5" fill="#64dbff" opacity="0.45"/>
+<rect x="235" y="338" width="25" height="25" rx="5" fill="#64dbff" opacity="0.9"/>
+<rect x="267" y="338" width="25" height="25" rx="5" fill="#64dbff" opacity="0.7"/>
+<rect x="299" y="338" width="25" height="25" rx="5" fill="#64dbff" opacity="0.2"/><text x="351" y="286" font-size="44" fill="#b5b5eb" font-weight="650">≈</text><rect x="414" y="178" width="25" height="25" rx="5" fill="#a897ff" opacity="0.3"/>
+<rect x="446" y="178" width="25" height="25" rx="5" fill="#a897ff" opacity="0.47"/>
+<rect x="414" y="210" width="25" height="25" rx="5" fill="#a897ff" opacity="0.81"/>
+<rect x="446" y="210" width="25" height="25" rx="5" fill="#a897ff" opacity="0.98"/>
+<rect x="414" y="242" width="25" height="25" rx="5" fill="#a897ff" opacity="0.47"/>
+<rect x="446" y="242" width="25" height="25" rx="5" fill="#a897ff" opacity="0.64"/>
+<rect x="414" y="274" width="25" height="25" rx="5" fill="#a897ff" opacity="0.98"/>
+<rect x="446" y="274" width="25" height="25" rx="5" fill="#a897ff" opacity="0.3"/>
+<rect x="414" y="306" width="25" height="25" rx="5" fill="#a897ff" opacity="0.64"/>
+<rect x="446" y="306" width="25" height="25" rx="5" fill="#a897ff" opacity="0.81"/>
+<rect x="414" y="338" width="25" height="25" rx="5" fill="#a897ff" opacity="0.3"/>
+<rect x="446" y="338" width="25" height="25" rx="5" fill="#a897ff" opacity="0.47"/><text x="489" y="277" font-size="30" fill="#b5b5eb" font-weight="650">×</text><rect x="526" y="238" width="25" height="25" rx="5" fill="#79ebc6" opacity="0.3"/>
+<rect x="558" y="238" width="25" height="25" rx="5" fill="#79ebc6" opacity="0.47"/>
+<rect x="590" y="238" width="25" height="25" rx="5" fill="#79ebc6" opacity="0.64"/>
+<rect x="622" y="238" width="25" height="25" rx="5" fill="#79ebc6" opacity="0.81"/>
+<rect x="654" y="238" width="25" height="25" rx="5" fill="#79ebc6" opacity="0.98"/>
+<rect x="526" y="270" width="25" height="25" rx="5" fill="#79ebc6" opacity="0.64"/>
+<rect x="558" y="270" width="25" height="25" rx="5" fill="#79ebc6" opacity="0.81"/>
+<rect x="590" y="270" width="25" height="25" rx="5" fill="#79ebc6" opacity="0.98"/>
+<rect x="622" y="270" width="25" height="25" rx="5" fill="#79ebc6" opacity="0.3"/>
+<rect x="654" y="270" width="25" height="25" rx="5" fill="#79ebc6" opacity="0.47"/></g>
+</svg>

@@ -1,176 +1,165 @@
-import { AnimatePresence, motion } from 'framer-motion'
-import { ExternalLink } from 'lucide-react'
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { ArrowRight, ArrowUpRight, ChevronDown, LockKeyhole, Search, X } from 'lucide-react'
 import { SiGithub } from 'react-icons/si'
-import { projectTechList, projects } from '@/content'
-import { cn } from '@/lib/utils'
-import { Reveal } from '../reveal'
-import { SectionHeading } from '../section-heading'
-import { TiltCard } from '../tilt-card'
-import { Badge } from '../ui/badge'
+import { projects, type Project } from '@/content'
+import { repositories } from '@/content/repositories'
 
-function ProjectCard({ project }: { project: (typeof projects)[number] }) {
-  const [expanded, setExpanded] = useState(false)
-  const [from, to] = project.accent ?? ['#22d3ee', '#8b5cf6']
+const github = 'https://github.com/MobeenButt/'
+const categories = ['All', ...new Set(projects.map(project => project.category))]
 
+function Cover({ project }: { project: Project }) {
   return (
-    <motion.div
-      layout
-      initial={{ opacity: 0, scale: 0.92 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.92 }}
-      transition={{ duration: 0.3, ease: 'easeOut' }}
-    >
-      <TiltCard max={6} className="group h-full">
-        <div className="relative flex h-full flex-col overflow-hidden rounded-2xl glass border-gradient shadow-card transition-shadow duration-300 hover:shadow-card-hover">
-          {/* Banner */}
-          <div className="relative h-32 overflow-hidden">
-            <div
-              className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-110"
-              style={{ backgroundImage: `linear-gradient(135deg, ${from}, ${to})` }}
-            />
-            <div className="absolute inset-0 bg-grid-pattern bg-grid opacity-20" />
-            <div className="absolute inset-0 grid place-items-center">
-              <span className="font-display text-3xl font-bold text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.25)]">
-                {project.title
-                  .split(' ')
-                  .map((w) => w[0])
-                  .slice(0, 2)
-                  .join('')}
-              </span>
-            </div>
-            {project.featured && (
-              <span className="absolute right-3 top-3 rounded-full bg-black/30 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wide text-white backdrop-blur-sm">
-                Featured
-              </span>
-            )}
-          </div>
-
-          {/* Body */}
-          <div className="flex flex-1 flex-col p-5">
-            <h3 className="font-display text-lg font-semibold">{project.title}</h3>
-            <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{project.description}</p>
-
-            {/* Tags */}
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {project.tags.map((tag) => (
-                <Badge key={tag} variant="outline">
-                  {tag}
-                </Badge>
-              ))}
-            </div>
-
-            {/* Expandable details */}
-            <AnimatePresence initial={false}>
-              {expanded && project.longDescription && (
-                <motion.p
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.3, ease: 'easeInOut' }}
-                  className="overflow-hidden text-sm leading-relaxed text-muted-foreground"
-                >
-                  <span className="mt-3 block">{project.longDescription}</span>
-                </motion.p>
-              )}
-            </AnimatePresence>
-
-            {/* Tech */}
-            <div className="mt-4 flex flex-wrap gap-1.5">
-              {project.tech.map((tech) => (
-                <Badge key={tech} variant="accent">
-                  {tech}
-                </Badge>
-              ))}
-            </div>
-
-            {/* Footer */}
-            <div className="mt-5 flex items-center gap-4 border-t border-border pt-4">
-              {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors hover:text-aurora-2"
-                >
-                  <ExternalLink size={15} /> Live
-                </a>
-              )}
-              {project.codeUrl && (
-                <a
-                  href={project.codeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  <SiGithub size={15} /> Code
-                </a>
-              )}
-              {project.longDescription && (
-                <button
-                  type="button"
-                  onClick={() => setExpanded((v) => !v)}
-                  className="ml-auto text-sm text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  {expanded ? 'Less' : 'More'}
-                </button>
-              )}
-            </div>
-          </div>
-        </div>
-      </TiltCard>
-    </motion.div>
+    <img className="project-cover" width="800" height="450" alt={`${project.title} concept illustration`}
+      loading={project.featured ? 'eager' : 'lazy'}
+      src={`/images/${project.id}.${project.imageFormat ?? 'svg'}`} />
   )
 }
 
-export function Projects() {
-  const [filter, setFilter] = useState('All')
-  const filtered =
-    filter === 'All' ? projects : projects.filter((p) => p.tech.includes(filter))
-  const filters = ['All', ...projectTechList]
+function ProjectCard({ project, onSelect }: { project: Project; onSelect: () => void }) {
+  return (
+    <article className="project-card panel">
+      <div className="cover-frame"><Cover project={project} /></div>
+      <div className="card-copy">
+        <div className="card-meta">
+          {project.category}
+          {!project.repo && <span><LockKeyhole size={12} /> Private</span>}
+        </div>
+        <h3>
+          <button onClick={onSelect} aria-haspopup="dialog">
+            {project.title}<ArrowUpRight size={20} />
+          </button>
+        </h3>
+        <p>{project.description}</p>
+        <ul className="chips">
+          {project.tech.slice(0, 3).map(tech => <li key={tech}>{tech}</li>)}
+          {project.tech.length > 3 && <li>+{project.tech.length - 3}</li>}
+        </ul>
+      </div>
+    </article>
+  )
+}
+
+function ProjectDialog({ project, onClose }: { project: Project; onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  // Close before unmounting so the browser can return focus to the card.
+  useLayoutEffect(() => {
+    const element = dialog.current!
+    element.showModal()
+    return () => element.close()
+  }, [])
 
   return (
-    <section id="projects" className="relative py-24 sm:py-32">
-      <div className="container">
-        <SectionHeading
-          index="04"
-          title="Projects"
-          subtitle="Selected work — filter by the stack that interests you."
-        />
-
-        {/* Filter bar */}
-        <Reveal className="mb-10 flex flex-wrap gap-2">
-          {filters.map((f) => (
-            <button
-              key={f}
-              type="button"
-              onClick={() => setFilter(f)}
-              className={cn(
-                'relative rounded-full px-4 py-1.5 text-sm transition-colors',
-                filter === f ? 'text-white' : 'text-muted-foreground hover:text-foreground',
-              )}
-            >
-              {filter === f && (
-                <motion.span
-                  layoutId="filter-active"
-                  className="absolute inset-0 -z-10 rounded-full bg-aurora-gradient"
-                  transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-                />
-              )}
-              {f}
-            </button>
-          ))}
-        </Reveal>
-
-        {/* Grid */}
-        <motion.div layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <AnimatePresence mode="popLayout">
-            {filtered.map((project) => (
-              <ProjectCard key={project.title} project={project} />
-            ))}
-          </AnimatePresence>
-        </motion.div>
+    <dialog ref={dialog} className="project-dialog" aria-labelledby="project-title"
+      onCancel={onClose} onClick={event => {
+        if (event.target === event.currentTarget) onClose()
+      }}>
+      <div className="dialog-body">
+        <div className="dialog-top">
+          <span>{project.category} {project.repo ? ' / Public' : ' / Private project'}</span>
+          <button className="icon-btn" onClick={onClose} aria-label="Close details"><X size={21} /></button>
+        </div>
+        <Cover project={project} />
+        <div className="dialog-content">
+          <h2 id="project-title">{project.title}</h2>
+          <p>{project.description}</p>
+          <h3>How it works</h3>
+          <ul className="details-list">
+            {project.details.map(detail => <li key={detail}>{detail}</li>)}
+          </ul>
+          <h3>Technology stack</h3>
+          <ul className="chips">{project.tech.map(tech => <li key={tech}>{tech}</li>)}</ul>
+          <div className="actions">
+            {project.liveUrl && (
+              <a className="btn primary" href={project.liveUrl} target="_blank" rel="noreferrer">
+                Live Demo <ArrowUpRight size={17} />
+              </a>
+            )}
+            {project.repo ? (
+              <a className="btn secondary" href={github + project.repo} target="_blank" rel="noreferrer">
+                <SiGithub size={18} /> View Source
+              </a>
+            ) : (
+              <a className="btn secondary" href={`/contact/?project=${project.id}`}>
+                Ask about this project <ArrowRight size={17} />
+              </a>
+            )}
+          </div>
+        </div>
       </div>
+    </dialog>
+  )
+}
+
+export function Projects({ featured = false }: { featured?: boolean }) {
+  const [selected, setSelected] = useState<Project | null>(null)
+  const [category, setCategory] = useState('All')
+  const [search, setSearch] = useState('')
+  const query = search.trim().toLowerCase()
+  const visible = projects.filter(project => {
+    if (featured) return project.featured
+    if (category !== 'All' && project.category !== category) return false
+    return [project.title, project.category, project.description, ...project.details, ...project.tech, project.repo]
+      .join(' ').toLowerCase().includes(query)
+  })
+  const archive = category === 'All' && !featured
+    ? repositories.filter(repo => `${repo.name} ${repo.language}`.toLowerCase().includes(query))
+    : []
+
+  return (
+    <section id="projects" className={featured ? 'featured block-section' : 'page project-page'}>
+      <div className="wrap">
+        {featured ? (
+          <div className="section-title">
+            <h2>Featured Projects</h2>
+            <a href="/projects/" className="text-link">View all projects <ArrowRight size={18} /></a>
+          </div>
+        ) : (
+          <>
+            <h1>All Projects<span>.</span></h1>
+            <div className="tools">
+              <div className="filters" role="group" aria-label="Project category">
+                {categories.map(name => (
+                  <button key={name} aria-pressed={name === category} onClick={() => setCategory(name)}>{name}</button>
+                ))}
+              </div>
+              <label className="search">
+                <Search size={18} />
+                <input type="search" placeholder="Search projects or tools" aria-label="Search projects or tools"
+                  value={search} onChange={event => setSearch(event.target.value)} />
+              </label>
+            </div>
+            <p className="sr-only" role="status">{visible.length} projects and {archive.length} other repositories</p>
+          </>
+        )}
+        {visible.length > 0 && (
+          <div className="project-grid">
+            {visible.map(project => (
+              <ProjectCard key={project.id} project={project} onSelect={() => setSelected(project)} />
+            ))}
+          </div>
+        )}
+        {!visible.length && !archive.length && (
+          <div className="empty panel">
+            <p>No projects match this search.</p>
+            <button className="text-link" onClick={() => { setCategory('All'); setSearch('') }}>Clear filters</button>
+          </div>
+        )}
+        {archive.length > 0 && (
+          <details className="archive panel" key={query ? 'search' : 'all'} open={!!query}>
+            <summary>More public repositories ({archive.length}) <ChevronDown size={20} /></summary>
+            <ul>
+              {archive.map(repo => (
+                <li key={repo.name}>
+                  <a href={github + repo.name} target="_blank" rel="noreferrer">
+                    {repo.name} <span>{repo.language} <ArrowUpRight size={16} /></span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+      </div>
+      {selected && <ProjectDialog project={selected} onClose={() => setSelected(null)} />}
     </section>
   )
 }

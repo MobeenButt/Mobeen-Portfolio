@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { Moon, Sun } from 'lucide-react'
-import { useTheme } from '@/providers/theme-provider'
+import { useTheme } from '@/hooks/use-theme'
 
 /** Light/dark toggle with an icon swap animation. */
 export function ThemeToggle() {

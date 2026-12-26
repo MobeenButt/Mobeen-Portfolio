@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <linearGradient id="brand" x1="0" y1="1" x2=".94" y2="0">
+      <stop stop-color="#06365b"/><stop offset="1" stop-color="#10c2bb"/>
+    </linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="15" stdDeviation="19" flood-color="#061124" flood-opacity=".3"/>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#brand)"/>
+  <g opacity=".1" fill="none" stroke="white">
+    <ellipse cx="120" cy="54" rx="450" ry="290" transform="rotate(-40)" stroke-width="75"/>
+    <circle cx="770" cy="430" r="220" stroke-width="110"/>
+  </g>
+  <g filter="url(#shadow)" transform="rotate(-3 400 225)"><rect x="78" y="42" width="644" height="366" rx="20" fill="#f8fbff" opacity="1"/><circle cx="119" cy="82" r="15" fill="#149587" opacity="1"/><path d="M112 82l5 5 10-11" stroke="white" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/><text x="145" y="91" font-size="25" fill="#132046" font-weight="700">Inventory</text><circle cx="632" cy="82" r="5" fill="#149587" opacity="1"/>
+<circle cx="654" cy="82" r="5" fill="#149587" opacity="0.75"/>
+<circle cx="676" cy="82" r="5" fill="#149587" opacity="0.5"/><rect x="78" y="117" width="644" height="2" rx="8" fill="#e8edfc" opacity="1"/><rect x="105" y="142" width="185" height="87" rx="8" fill="#d8f3f3" opacity="1"/><text x="121" y="171" font-size="16" fill="#405478" font-weight="650">Products</text><text x="121" y="207" font-size="28" fill="#14254a" font-weight="650">348</text>
+<rect x="303" y="142" width="185" height="87" rx="8" fill="#e6edff" opacity="1"/><text x="319" y="171" font-size="16" fill="#405478" font-weight="650">Stock on hand</text><text x="319" y="207" font-size="28" fill="#14254a" font-weight="650">2,854</text>
+<rect x="501" y="142" width="185" height="87" rx="8" fill="#ffeadb" opacity="1"/><text x="517" y="171" font-size="16" fill="#405478" font-weight="650">Low stock</text><text x="517" y="207" font-size="28" fill="#14254a" font-weight="650">12</text><text x="108" y="270" font-size="20" fill="#14254a" font-weight="650">Stock by category</text><path d="M110 376H685" stroke="#e5eafa" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="112" y="337" width="23" height="38" rx="4" fill="#32b1a3" opacity="1"/>
+<rect x="148" y="314" width="23" height="61" rx="4" fill="#99dfd6" opacity="1"/>
+<rect x="184" y="330" width="23" height="45" rx="4" fill="#32b1a3" opacity="1"/>
+<rect x="220" y="291" width="23" height="84" rx="4" fill="#32b1a3" opacity="1"/>
+<rect x="256" y="316" width="23" height="59" rx="4" fill="#99dfd6" opacity="1"/>
+<rect x="292" y="311" width="23" height="64" rx="4" fill="#32b1a3" opacity="1"/>
+<rect x="328" y="299" width="23" height="76" rx="4" fill="#32b1a3" opacity="1"/>
+<rect x="364" y="277" width="23" height="98" rx="4" fill="#99dfd6" opacity="1"/>
+<rect x="400" y="314" width="23" height="61" rx="4" fill="#32b1a3" opacity="1"/>
+<rect x="436" y="321" width="23" height="54" rx="4" fill="#32b1a3" opacity="1"/>
+<rect x="472" y="302" width="23" height="73" rx="4" fill="#99dfd6" opacity="1"/>
+<rect x="508" y="327" width="23" height="48" rx="4" fill="#32b1a3" opacity="1"/>
+<rect x="544" y="316" width="23" height="59" rx="4" fill="#32b1a3" opacity="1"/>
+<rect x="580" y="280" width="23" height="95" rx="4" fill="#99dfd6" opacity="1"/>
+<rect x="616" y="307" width="23" height="68" rx="4" fill="#32b1a3" opacity="1"/>
+<rect x="652" y="288" width="23" height="87" rx="4" fill="#32b1a3" opacity="1"/></g><g filter="url(#shadow)" transform="rotate(-4 400 225)"><path d="M603 270l80-39 80 39-80 40z" stroke="#ffd596" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#ffd596"/><path d="M603 270l80 40v84l-80-40z" stroke="#ef9f56" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#ef9f56"/><path d="M763 270l-80 40v84l80-40z" stroke="#c67534" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#c67534"/><path d="M640 254l81 39v28" stroke="#ffedce" stroke-width="16" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g>
+</svg>

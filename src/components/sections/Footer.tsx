@@ -1,51 +1,28 @@
-import { ArrowUp } from 'lucide-react'
+import { ArrowUp, ArrowUpRight, Search } from 'lucide-react'
 import { profile } from '@/content'
-import { scrollToTop } from '@/lib/smooth-scroll'
+import type { Page } from '@/content/nav'
+import { SocialLinks } from '../social-links'
 
-export function Footer() {
-  const year = new Date().getFullYear()
-
+export function Footer({ page, onSearch }: { page: Page; onSearch: () => void }) {
   return (
-    <footer className="relative border-t border-border py-12">
-      <div className="container flex flex-col items-center gap-6 text-center">
-        <button
-          type="button"
-          onClick={scrollToTop}
-          className="group flex flex-col items-center gap-2"
-          aria-label="Back to top"
-        >
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-aurora-gradient text-sm font-bold text-white shadow-glow-sm transition-transform duration-300 group-hover:-translate-y-1">
-            {profile.initials}
-          </span>
-          <span className="inline-flex items-center gap-1 text-xs text-muted-foreground transition-colors group-hover:text-foreground">
-            Back to top <ArrowUp size={12} />
-          </span>
-        </button>
-
-        <div className="flex items-center gap-3">
-          {profile.socials.map((social) => {
-            const Icon = social.icon
-            return (
-              <a
-                key={social.name}
-                href={social.url}
-                target={social.url.startsWith('http') ? '_blank' : undefined}
-                rel="noopener noreferrer"
-                aria-label={social.name}
-                className="grid h-9 w-9 place-items-center rounded-full glass text-muted-foreground transition-all duration-300 hover:-translate-y-0.5 hover:text-foreground"
-              >
-                <Icon size={16} />
-              </a>
-            )
-          })}
+    <footer>
+      {page !== 'contact' && (
+        <div className="outro">
+          <div className="wrap">
+            <h2>Have a project in mind?</h2>
+            <a href="/contact/" className="btn primary">Let’s Talk <ArrowUpRight size={18} /></a>
+          </div>
         </div>
-
-        <p className="text-sm text-muted-foreground">
-          Built with React, Vite, Tailwind CSS &amp; Framer Motion.
-        </p>
-        <p className="text-xs text-faint-foreground">
-          © {year} {profile.name}. All rights reserved.
-        </p>
+      )}
+      <div className="wrap footer-row">
+        <small>© {new Date().getFullYear()} {profile.name}</small>
+        <SocialLinks />
+        <div>
+          <button className="quick-nav" onClick={onSearch} aria-label="Quick navigation">
+            <Search size={16} /> <kbd>Ctrl K</kbd>
+          </button>
+          <a href="#top" aria-label="Back to top" className="icon-btn"><ArrowUp size={19} /></a>
+        </div>
       </div>
     </footer>
   )

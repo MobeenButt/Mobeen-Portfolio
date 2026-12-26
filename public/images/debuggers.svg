@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <linearGradient id="brand" x1="0" y1="1" x2=".94" y2="0">
+      <stop stop-color="#051333"/><stop offset="1" stop-color="#07675f"/>
+    </linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="15" stdDeviation="19" flood-color="#061124" flood-opacity=".3"/>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#brand)"/>
+  <g opacity=".1" fill="none" stroke="white">
+    <ellipse cx="120" cy="54" rx="450" ry="290" transform="rotate(-40)" stroke-width="75"/>
+    <circle cx="770" cy="430" r="220" stroke-width="110"/>
+  </g>
+  <g filter="url(#shadow)" transform="rotate(3 400 225)"><rect x="78" y="42" width="644" height="366" rx="20" fill="#101a32" opacity="1"/><circle cx="119" cy="82" r="15" fill="#36d4bd" opacity="1"/><path d="M112 82l5 5 10-11" stroke="white" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/><text x="145" y="91" font-size="25" fill="#fff" font-weight="700">Debuggers</text><circle cx="632" cy="82" r="5" fill="#36d4bd" opacity="1"/>
+<circle cx="654" cy="82" r="5" fill="#36d4bd" opacity="0.75"/>
+<circle cx="676" cy="82" r="5" fill="#36d4bd" opacity="0.5"/><rect x="78" y="117" width="644" height="2" rx="8" fill="#233256" opacity="1"/><text x="107" y="168" font-size="21" fill="white" font-weight="650">Investigation timeline</text><path d="M127 205V361" stroke="#445778" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><circle cx="127" cy="208" r="10" fill="#32cbaf" opacity="1"/><text x="152" y="215" font-size="17" fill="#cde3ff" font-weight="500">Ticket received</text>
+<circle cx="127" cy="257" r="10" fill="#32cbaf" opacity="1"/><text x="152" y="264" font-size="17" fill="#cde3ff" font-weight="500">Logs indexed</text>
+<circle cx="127" cy="306" r="10" fill="#f3a351" opacity="1"/><text x="152" y="313" font-size="17" fill="#cde3ff" font-weight="500">Candidate commit</text>
+<circle cx="127" cy="355" r="10" fill="#7786aa" opacity="1"/><text x="152" y="362" font-size="17" fill="#cde3ff" font-weight="500">Review</text><rect x="351" y="153" width="343" height="217" rx="8" fill="#1a2943" opacity="1"/><text x="370" y="182" font-size="13" fill="#8799b0" font-weight="650">31</text><rect x="404" y="172" width="165" height="9" rx="8" fill="#73dab3" opacity="1"/>
+<text x="370" y="205" font-size="13" fill="#8799b0" font-weight="650">32</text><rect x="426" y="195" width="148" height="9" rx="8" fill="#ae88fe" opacity="1"/>
+<text x="370" y="228" font-size="13" fill="#8799b0" font-weight="650">33</text><rect x="448" y="218" width="131" height="9" rx="8" fill="#89b5fe" opacity="1"/>
+<text x="370" y="251" font-size="13" fill="#8799b0" font-weight="650">34</text><rect x="404" y="241" width="114" height="9" rx="8" fill="#eec58a" opacity="1"/>
+<text x="370" y="274" font-size="13" fill="#8799b0" font-weight="650">35</text><rect x="426" y="264" width="165" height="9" rx="8" fill="#73dab3" opacity="1"/>
+<text x="370" y="297" font-size="13" fill="#8799b0" font-weight="650">36</text><rect x="448" y="287" width="148" height="9" rx="8" fill="#ae88fe" opacity="1"/>
+<text x="370" y="320" font-size="13" fill="#8799b0" font-weight="650">37</text><rect x="404" y="310" width="131" height="9" rx="8" fill="#89b5fe" opacity="1"/>
+<text x="370" y="343" font-size="13" fill="#8799b0" font-weight="650">38</text><rect x="426" y="333" width="114" height="9" rx="8" fill="#eec58a" opacity="1"/><rect x="354" y="230" width="335" height="30" rx="5" fill="#ff7856" opacity="0.26"/></g><g filter="url(#shadow)" transform="rotate(0 400 225)"><circle cx="608" cy="274" r="73" fill="#14213b" opacity="1"/><path d="M661 327l65 65" stroke="#d7fffa" stroke-width="31" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M661 327l65 65" stroke="#78efde" stroke-width="17" stroke-linejoin="round" stroke-linecap="round" fill="none"/><circle cx="608" cy="274" r="73" fill="none" stroke="#78efde" stroke-width="13"/><rect x="587" y="250" width="42" height="53" rx="21" fill="#ff8061" opacity="1"/><path d="M608 277v23M573 258l14 8M571 279h16M575 303l14-10M644 258l-14 8M646 279h-16M642 303l-14-10" stroke="#ff8061" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <linearGradient id="brand" x1="0" y1="1" x2=".94" y2="0">
+      <stop stop-color="#304ea1"/><stop offset="1" stop-color="#88c8ff"/>
+    </linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="15" stdDeviation="19" flood-color="#061124" flood-opacity=".3"/>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#brand)"/>
+  <g opacity=".1" fill="none" stroke="white">
+    <ellipse cx="120" cy="54" rx="450" ry="290" transform="rotate(-40)" stroke-width="75"/>
+    <circle cx="770" cy="430" r="220" stroke-width="110"/>
+  </g>
+  <g filter="url(#shadow)" transform="rotate(3 400 225)"><rect x="78" y="42" width="644" height="366" rx="20" fill="#f8fbff" opacity="1"/><circle cx="119" cy="82" r="15" fill="#3978ee" opacity="1"/><path d="M112 82l5 5 10-11" stroke="white" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/><text x="145" y="91" font-size="25" fill="#132046" font-weight="700">Resale estimate</text><circle cx="632" cy="82" r="5" fill="#3978ee" opacity="1"/>
+<circle cx="654" cy="82" r="5" fill="#3978ee" opacity="0.75"/>
+<circle cx="676" cy="82" r="5" fill="#3978ee" opacity="0.5"/><rect x="78" y="117" width="644" height="2" rx="8" fill="#e8edfc" opacity="1"/><text x="113" y="184" font-size="20" fill="#14254a" font-weight="650">Vehicle details</text><rect x="110" y="200" width="237" height="45" rx="8" fill="#e8effe" opacity="1"/><text x="125" y="229" font-size="16" fill="#44577e" font-weight="650">Model year</text><path d="M311 220l6 6 6-6" stroke="#8194bb" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="110" y="257" width="237" height="45" rx="8" fill="#e8effe" opacity="1"/><text x="125" y="286" font-size="16" fill="#44577e" font-weight="650">Mileage</text><path d="M311 277l6 6 6-6" stroke="#8194bb" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="110" y="314" width="237" height="45" rx="8" fill="#e8effe" opacity="1"/><text x="125" y="343" font-size="16" fill="#44577e" font-weight="650">Fuel type</text><path d="M311 334l6 6 6-6" stroke="#8194bb" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="372" y="146" width="318" height="223" rx="16" fill="#182b5c" opacity="1"/><text x="397" y="186" font-size="18" fill="#dce9ff" font-weight="650">Predicted price</text><path d="M398 332l37-58 40 20 45-43 45 10 40-47 54-15v137H398z" stroke="#173258" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" fill="#295897"/><path d="M398 332l37-58 40 20 45-43 45 10 40-47 54-15" stroke="#58d7ff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none"/><circle cx="659" cy="199" r="9" fill="#fff" opacity="1"/></g><g filter="url(#shadow)" transform="rotate(-4 400 225)"><path d="M438 299l35-69q7-15 22-15h92q14 0 22 15l35 69z" stroke="#b3daff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" fill="#4678c3"/><rect x="421" y="290" width="241" height="77" rx="22" fill="#e8f5ff" opacity="1"/><rect x="433" y="358" width="35" height="24" rx="8" fill="#152234" opacity="1"/><rect x="612" y="358" width="35" height="24" rx="8" fill="#152234" opacity="1"/><rect x="489" y="322" width="103" height="30" rx="12" fill="#192d59" opacity="1"/><circle cx="456" cy="323" r="15" fill="#5391ed" opacity="1"/><circle cx="627" cy="323" r="15" fill="#5391ed" opacity="1"/></g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <linearGradient id="brand" x1="0" y1="1" x2=".94" y2="0">
+      <stop stop-color="#3c4bd7"/><stop offset="1" stop-color="#97d6ff"/>
+    </linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="15" stdDeviation="19" flood-color="#061124" flood-opacity=".3"/>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#brand)"/>
+  <g opacity=".1" fill="none" stroke="white">
+    <ellipse cx="120" cy="54" rx="450" ry="290" transform="rotate(-40)" stroke-width="75"/>
+    <circle cx="770" cy="430" r="220" stroke-width="110"/>
+  </g>
+  <g filter="url(#shadow)" transform="rotate(-4 400 225)"><rect x="78" y="42" width="644" height="366" rx="20" fill="#f8fbff" opacity="1"/><circle cx="119" cy="82" r="15" fill="#586aea" opacity="1"/><path d="M112 82l5 5 10-11" stroke="white" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/><text x="145" y="91" font-size="25" fill="#132046" font-weight="700">CustomerCore</text><circle cx="632" cy="82" r="5" fill="#586aea" opacity="1"/>
+<circle cx="654" cy="82" r="5" fill="#586aea" opacity="0.75"/>
+<circle cx="676" cy="82" r="5" fill="#586aea" opacity="0.5"/><rect x="78" y="117" width="644" height="2" rx="8" fill="#e8edfc" opacity="1"/><rect x="78" y="119" width="207" height="269" rx="0" fill="#ebf0ff" opacity="1"/><circle cx="116" cy="156" r="17" fill="#ffa379" opacity="1"/><rect x="143" y="144" width="105" height="8" rx="4" fill="#c4d2f6" opacity="1"/>
+<rect x="143" y="160" width="70.35000000000001" height="8" rx="4" fill="#c4d2f6" opacity="1"/>
+<circle cx="116" cy="219" r="17" fill="#60d1cf" opacity="1"/><rect x="143" y="207" width="105" height="8" rx="4" fill="#c4d2f6" opacity="1"/>
+<rect x="143" y="223" width="70.35000000000001" height="8" rx="4" fill="#c4d2f6" opacity="1"/>
+<circle cx="116" cy="282" r="17" fill="#9a91ff" opacity="1"/><rect x="143" y="270" width="105" height="8" rx="4" fill="#c4d2f6" opacity="1"/>
+<rect x="143" y="286" width="70.35000000000001" height="8" rx="4" fill="#c4d2f6" opacity="1"/>
+<circle cx="116" cy="345" r="17" fill="#87b1ee" opacity="1"/><rect x="143" y="333" width="105" height="8" rx="4" fill="#c4d2f6" opacity="1"/>
+<rect x="143" y="349" width="70.35000000000001" height="8" rx="4" fill="#c4d2f6" opacity="1"/><rect x="311" y="145" width="228" height="61" rx="14" fill="#e3eafa" opacity="1"/><text x="331" y="182" font-size="18" fill="#14254a" font-weight="650">Can I change my plan?</text><rect x="406" y="229" width="276" height="83" rx="15" fill="#4963d4" opacity="1"/><rect x="425" y="250" width="240" height="8" rx="4" fill="#ccd9ff" opacity="1"/>
+<rect x="425" y="266" width="240" height="8" rx="4" fill="#ccd9ff" opacity="1"/>
+<rect x="425" y="282" width="160.8" height="8" rx="4" fill="#ccd9ff" opacity="1"/><rect x="312" y="344" width="368" height="40" rx="14" fill="#e8eeff" opacity="1"/><text x="332" y="369" font-size="16" fill="#617194" font-weight="500">Write a reply</text></g><g filter="url(#shadow)" transform="rotate(6 400 225)"><rect x="618" y="271" width="119" height="110" rx="30" fill="#5569f5" opacity="1"/><path d="M650 304h54v35h-28l-16 12v-12h-10z" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/><circle cx="665" cy="322" r="3" fill="white" opacity="1"/>
+<circle cx="677" cy="322" r="3" fill="white" opacity="1"/>
+<circle cx="689" cy="322" r="3" fill="white" opacity="1"/></g>
+</svg>

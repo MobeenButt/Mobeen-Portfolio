@@ -4,11 +4,14 @@ import {
   SiCss,
   SiDocker,
   SiExpress,
+  SiFastapi,
+  SiFirebase,
   SiFigma,
   SiFramer,
   SiGit,
   SiHtml5,
   SiJavascript,
+  SiKotlin,
   SiMongodb,
   SiNextdotjs,
   SiNodedotjs,
@@ -31,6 +34,7 @@ export const skillCategories: SkillCategory[] = [
       { name: 'JavaScript', icon: SiJavascript },
       { name: 'C#', icon: Braces },
       { name: 'Python', icon: SiPython },
+      { name: 'Kotlin', icon: SiKotlin },
       { name: 'HTML5', icon: SiHtml5 },
       { name: 'CSS3', icon: SiCss },
     ],
@@ -51,6 +55,7 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       { name: 'Node.js', icon: SiNodedotjs },
       { name: 'Express', icon: SiExpress },
+      { name: 'FastAPI', icon: SiFastapi },
       { name: '.NET', icon: DiDotnet },
       { name: 'ASP.NET Core', icon: DiDotnet },
       { name: 'Entity Framework', icon: Boxes },
@@ -61,6 +66,7 @@ export const skillCategories: SkillCategory[] = [
     title: 'Databases & Tools',
     skills: [
       { name: 'MongoDB', icon: SiMongodb },
+      { name: 'Firebase', icon: SiFirebase },
       { name: 'SQL Server', icon: DiMsqlServer },
       { name: 'PostgreSQL', icon: SiPostgresql },
       { name: 'Git', icon: SiGit },
@@ -70,6 +76,3 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
 ]
-
-/** Flat list used by the auto-scrolling marquee in the Skills section. */
-export const marqueeSkills = skillCategories.flatMap((c) => c.skills)

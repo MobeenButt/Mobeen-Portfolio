@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <linearGradient id="brand" x1="0" y1="1" x2=".94" y2="0">
+      <stop stop-color="#10416e"/><stop offset="1" stop-color="#38bbb0"/>
+    </linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="15" stdDeviation="19" flood-color="#061124" flood-opacity=".3"/>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#brand)"/>
+  <g opacity=".1" fill="none" stroke="white">
+    <ellipse cx="120" cy="54" rx="450" ry="290" transform="rotate(-40)" stroke-width="75"/>
+    <circle cx="770" cy="430" r="220" stroke-width="110"/>
+  </g>
+  <g filter="url(#shadow)" transform="rotate(-4 400 225)"><rect x="86" y="47" width="628" height="356" rx="20" fill="#052441" opacity="1"/><text x="125" y="105" font-size="28" fill="white" font-weight="650">Retrieval pipeline</text><text x="499" y="104" font-size="23" fill="#6aefe0" font-weight="650">Typesense</text><rect x="130" y="155" width="113" height="51" rx="9" fill="#184e73" opacity="1"/><rect x="141" y="168" width="81" height="8" rx="4" fill="#96d8ff" opacity="1"/>
+<rect x="141" y="184" width="54.27" height="8" rx="4" fill="#96d8ff" opacity="1"/><path d="M243 181 C 291 181 275 246 340 246" stroke="#6fd7ec" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="130" y="220" width="113" height="51" rx="9" fill="#184e73" opacity="1"/><rect x="141" y="233" width="81" height="8" rx="4" fill="#96d8ff" opacity="1"/>
+<rect x="141" y="249" width="54.27" height="8" rx="4" fill="#96d8ff" opacity="1"/><path d="M243 246 C 291 246 275 246 340 246" stroke="#6fd7ec" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="130" y="285" width="113" height="51" rx="9" fill="#184e73" opacity="1"/><rect x="141" y="298" width="81" height="8" rx="4" fill="#96d8ff" opacity="1"/>
+<rect x="141" y="314" width="54.27" height="8" rx="4" fill="#96d8ff" opacity="1"/><path d="M243 311 C 291 311 275 246 340 246" stroke="#6fd7ec" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/><circle cx="400" cy="246" r="60" fill="#1e605f" opacity="1"/><circle cx="400" cy="246" r="48" fill="#72ebe2" opacity="1"/><path d="M400 210Q405 241 436 246Q405 251 400 282Q395 251 364 246Q395 241 400 210" stroke="#0a4265" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#0a4265"/><path d="M460 246h72l-13 -13m13 13-13 13" stroke="#6fd7ec" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="548" y="191" width="124" height="110" rx="18" fill="#255075" opacity="1"/><rect x="565" y="215" width="91" height="9" rx="4.5" fill="#b3f2ec" opacity="1"/>
+<rect x="565" y="233" width="91" height="9" rx="4.5" fill="#b3f2ec" opacity="1"/>
+<rect x="565" y="251" width="91" height="9" rx="4.5" fill="#b3f2ec" opacity="1"/>
+<rect x="565" y="269" width="60.970000000000006" height="9" rx="4.5" fill="#b3f2ec" opacity="1"/><text x="141" y="366" font-size="16" fill="#b7e9ff" font-weight="650">Documents</text><text x="371" y="366" font-size="16" fill="#b7e9ff" font-weight="650">Search</text><text x="583" y="366" font-size="16" fill="#b7e9ff" font-weight="650">Answer</text></g>
+</svg>

@@ -1,20 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#2dd4bf" />
-      <stop offset="0.5" stop-color="#8b5cf6" />
-      <stop offset="1" stop-color="#ec4899" />
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="url(#g)" />
-  <text
-    x="50%"
-    y="52%"
-    text-anchor="middle"
-    dominant-baseline="central"
-    font-family="'Space Grotesk', system-ui, sans-serif"
-    font-size="30"
-    font-weight="700"
-    fill="#ffffff"
-  >MB</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#00246b"/>
+  <path fill="#cadcfc" d="M9 50V14h9l11 17 11-17h9v36h-9V29L29 45 18 29v21z"/>
+  <circle cx="55" cy="46" r="4" fill="#74acff"/>
 </svg>

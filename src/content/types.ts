@@ -57,8 +57,8 @@ export interface Certification {
   issuer: string
   date: string
   credentialId?: string
-  credentialUrl?: string
-  icon?: IconType
+  credentialUrl: string
+  linkLabel: string
 }
 
 export interface Stat {

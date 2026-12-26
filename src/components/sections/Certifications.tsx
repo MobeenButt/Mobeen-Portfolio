@@ -1,18 +1,22 @@
+import { ArrowUpRight, Award } from 'lucide-react'
 import { certifications } from '@/content'
 
 export function Certifications() {
-  if (!certifications.length) return null
   return (
     <section id="certifications" className="block-section">
       <div className="wrap split-section">
         <h2>Certifications</h2>
         <div className="credentials">
-          {certifications.map(({ title, issuer, date, credentialUrl, icon: Icon }) => (
+          {certifications.map(({ title, issuer, date, credentialUrl, linkLabel }) => (
             <article key={title}>
-              {Icon && <Icon size={24} />}
+              <Award aria-hidden="true" size={28} />
               <div>
-                <h3>{credentialUrl && credentialUrl !== '#' ? <a href={credentialUrl}>{title}</a> : title}</h3>
+                <h3>{title}</h3>
                 <p>{issuer} · {date}</p>
+                <a href={credentialUrl} target="_blank" rel="noreferrer" className="text-link"
+                  aria-label={`${linkLabel} — ${title}`}>
+                  {linkLabel} <ArrowUpRight size={15} />
+                </a>
               </div>
             </article>
           ))}

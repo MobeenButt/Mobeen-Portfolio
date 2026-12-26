@@ -280,6 +280,7 @@ p { color: var(--muted); }
 .credentials article + article { margin-top: 23px; padding-top: 23px; border-top: 1px solid var(--line); }
 .credentials h3 { font-size: 1.07rem; }
 .credentials p { font-size: .9rem; margin-top: 6px; }
+.credentials .text-link { margin-top: 8px; font-size: .85rem; }
 
 /* Contact */
 .contact-layout { display: grid; grid-template-columns: 1fr 1.07fr; gap: 7%; }

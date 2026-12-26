@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
+import { Cursor } from '@/components/cursor'
 import { Header } from '@/components/Header'
 import { About } from '@/components/sections/About'
 import { Certifications } from '@/components/sections/Certifications'
@@ -51,6 +52,7 @@ export default function App() {
   return (
     <ThemeProvider>
       <a className="skip-link" href="#main">Skip to content</a>
+      <Cursor />
       <Header page={page} />
       <main id="main">
         {page === 'contact' ? <Contact /> : page === 'projects' ? <Projects /> : <Home />}

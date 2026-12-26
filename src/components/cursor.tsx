@@ -1,85 +1,73 @@
-import { motion, useMotionValue, useSpring } from 'framer-motion'
-import { useEffect, useState } from 'react'
-import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion'
+import { useEffect, useRef } from 'react'
+import './cursor.css'
 
-/**
- * Custom cursor: a dot that tracks instantly and a ring that follows with a
- * spring. The ring expands over interactive elements. Uses mix-blend-difference
- * so it stays visible on any background. Auto-disabled on touch + reduced motion.
- */
+const pointerMedia = '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)'
+
 export function Cursor() {
-  const reduced = usePrefersReducedMotion()
-  const [enabled] = useState(
-    () => typeof window !== 'undefined' && !window.matchMedia('(pointer: coarse)').matches,
-  )
-  const [hovering, setHovering] = useState(false)
-  const [visible, setVisible] = useState(false)
-
-  const x = useMotionValue(-100)
-  const y = useMotionValue(-100)
-  const ringX = useSpring(x, { stiffness: 350, damping: 28, mass: 0.4 })
-  const ringY = useSpring(y, { stiffness: 350, damping: 28, mass: 0.4 })
+  const cursor = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    if (reduced) return
-    if (!enabled) return
+    const pointer = cursor.current!
+    const root = document.documentElement
+    const media = window.matchMedia(pointerMedia)
+    let previous: PointerEvent | undefined
+    let resetTimer: number | undefined
 
-    document.documentElement.classList.add('cursor-hidden')
-
-    const move = (e: MouseEvent) => {
-      x.set(e.clientX)
-      y.set(e.clientY)
-      setVisible(true)
-      const target = e.target as Element | null
-      const interactive = !!target?.closest(
-        'a, button, [role="button"], input, textarea, select, label, [data-cursor="hover"]',
-      )
-      setHovering(interactive)
+    function hide() {
+      previous = undefined
+      root.classList.remove('custom-pointer')
+      pointer.removeAttribute('data-pressed')
+      window.clearTimeout(resetTimer)
     }
-    const leave = () => setVisible(false)
 
-    window.addEventListener('mousemove', move, { passive: true })
-    document.addEventListener('mouseleave', leave)
+    function move(event: PointerEvent) {
+      const target = event.target
+      // Leave text carets, native controls and top-layer dialogs to the browser.
+      if (!media.matches || event.pointerType !== 'mouse' || !(target instanceof Element) ||
+          target.closest('input,textarea,select,[contenteditable],dialog') || event.clientX >= root.clientWidth) {
+        hide()
+        return
+      }
+      const dx = previous ? event.clientX - previous.clientX : 0
+      const dy = previous ? event.clientY - previous.clientY : 0
+      previous = event
+
+      // Only tilt the artwork. Its tip stays at the native click position.
+      const clamp = (n: number) => Math.max(-24, Math.min(24, n * 1.6))
+      pointer.style.transform = `translate3d(${event.clientX - 2}px,${event.clientY - 2}px,0)`
+      pointer.style.setProperty('--pitch', `${clamp(-dy)}deg`)
+      pointer.style.setProperty('--yaw', `${clamp(dx)}deg`)
+      pointer.toggleAttribute('data-link', !!target.closest('a,button,[role="button"],[cmdk-item]'))
+      root.classList.add('custom-pointer')
+      window.clearTimeout(resetTimer)
+      resetTimer = window.setTimeout(() => {
+        pointer.style.removeProperty('--pitch')
+        pointer.style.removeProperty('--yaw')
+      }, 75)
+    }
+
+    function press() { pointer.setAttribute('data-pressed', '') }
+    function release() { pointer.removeAttribute('data-pressed') }
+
+    const controller = new AbortController()
+    const options = { signal: controller.signal, passive: true }
+    window.addEventListener('pointermove', move, options)
+    window.addEventListener('pointerdown', press, options)
+    window.addEventListener('pointerup', release, options)
+    window.addEventListener('pointercancel', hide, options)
+    window.addEventListener('blur', hide, options)
+    window.addEventListener('keydown', hide, options)
+    document.documentElement.addEventListener('pointerleave', hide, options)
+    media.addEventListener('change', hide, options)
     return () => {
-      window.removeEventListener('mousemove', move)
-      document.removeEventListener('mouseleave', leave)
-      document.documentElement.classList.remove('cursor-hidden')
+      controller.abort()
+      hide()
     }
-  }, [enabled, reduced, x, y])
-
-  if (!enabled) return null
+  }, [])
 
   return (
-    <>
-      <motion.div className="pointer-events-none fixed left-0 top-0 z-[9999] mix-blend-difference" style={{ x, y }}>
-        <motion.div
-          className="rounded-full bg-white"
-          animate={{
-            width: hovering ? 14 : 8,
-            height: hovering ? 14 : 8,
-            x: hovering ? -7 : -4,
-            y: hovering ? -7 : -4,
-            opacity: visible ? 1 : 0,
-          }}
-          transition={{ type: 'spring', stiffness: 500, damping: 30 }}
-        />
-      </motion.div>
-      <motion.div
-        className="pointer-events-none fixed left-0 top-0 z-[9999] mix-blend-difference"
-        style={{ x: ringX, y: ringY }}
-      >
-        <motion.div
-          className="rounded-full border border-white/70"
-          animate={{
-            width: hovering ? 56 : 32,
-            height: hovering ? 56 : 32,
-            x: hovering ? -28 : -16,
-            y: hovering ? -28 : -16,
-            opacity: visible ? 0.6 : 0,
-          }}
-          transition={{ type: 'spring', stiffness: 250, damping: 22 }}
-        />
-      </motion.div>
-    </>
+    <div className="pointer-3d" ref={cursor} aria-hidden="true">
+      <img src="/images/brand/pointer.svg" width="28" height="32" alt="" />
+    </div>
   )
 }

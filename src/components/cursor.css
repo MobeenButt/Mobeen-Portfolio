@@ -1,0 +1,29 @@
+.pointer-3d {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  perspective: 110px;
+  perspective-origin: 2px 2px;
+  will-change: transform;
+}
+html.custom-pointer:not(:has(dialog[open])) .pointer-3d { display: block; }
+html.custom-pointer:not(:has(dialog[open])),
+html.custom-pointer:not(:has(dialog[open])) * { cursor: none !important; }
+.pointer-3d img {
+  transform-origin: 2px 2px;
+  transform: rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg))
+    rotateZ(var(--roll, 0deg)) scale(var(--size, 1));
+  filter: drop-shadow(2px 4px 3px #11061f88);
+  transition: transform 110ms ease-out, filter 140ms;
+}
+.pointer-3d[data-link] {
+  --roll: -9deg;
+  --size: 1.12;
+}
+.pointer-3d[data-link] img {
+  filter: drop-shadow(0 0 6px #ff8d5da3) drop-shadow(1px 2px 2px #1d0c2988);
+}
+.pointer-3d[data-pressed] { --size: .86; }

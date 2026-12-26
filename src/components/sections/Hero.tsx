@@ -1,4 +1,5 @@
 import { ArrowDown, Mail, MapPin } from 'lucide-react'
+import { SiDotnet, SiReact, SiTypescript } from 'react-icons/si'
 import { profile } from '@/content'
 import { Availability, SocialLinks } from '../social-links'
 
@@ -20,8 +21,14 @@ export function Hero() {
             <span className="location"><MapPin size={16} /> {profile.location}</span>
           </div>
         </div>
-        <div className="hero-art" aria-hidden="true">
-          <img src="/images/hero.webp" width="1440" height="960" alt="" fetchPriority="high" />
+        <div className="hero-portrait">
+          <img src="/images/profile/mobeen-butt.webp" width="1100" height="1100"
+            alt={`Portrait of ${profile.name}`} fetchPriority="high" />
+          <div className="portrait-icons" aria-hidden="true">
+            <span className="orbit-react"><SiReact /></span>
+            <span className="orbit-dotnet"><SiDotnet /></span>
+            <span className="orbit-ts"><SiTypescript /></span>
+          </div>
         </div>
       </div>
     </section>

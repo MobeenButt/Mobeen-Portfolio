@@ -6,7 +6,7 @@ import { useScrollSpy } from '@/hooks/use-scroll-spy'
 import { useTheme } from '@/hooks/use-theme'
 
 const sections = navItems.filter(item => item.id !== 'contact')
-const sectionIds = [...sections.map(item => item.id), 'certifications']
+const sectionIds = sections.map(item => item.id)
 
 export function Header({ page }: { page: Page }) {
   const [open, setOpen] = useState(false)

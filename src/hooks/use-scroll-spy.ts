@@ -1,34 +1,38 @@
 import { useEffect, useState } from 'react'
 
-/** Returns the id of the section currently in view, for scrollspy nav. */
-export function useScrollSpy(ids: string[], offset = 120): string {
+/** Highlight the section just below the sticky navigation. */
+export function useScrollSpy(ids: string[]): string {
   const [active, setActive] = useState(ids[0] ?? '')
 
   useEffect(() => {
-    if (!ids.length) return
-
     const sections = ids
-      .map((id) => document.getElementById(id))
+      .map(id => document.getElementById(id))
       .filter((section): section is HTMLElement => section !== null)
     if (!sections.length) return
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
-        const current = visible[0]?.target.id
-        if (current) setActive((prev) => (prev === current ? prev : current))
-      },
-      {
-        rootMargin: `-${offset}px 0px -55% 0px`,
-        threshold: [0, 0.1],
-      },
-    )
+    let frame = 0
+    function update() {
+      frame = 0
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+      // The last section can be shorter than the available viewport.
+      const current = atEnd
+        ? sections.at(-1)
+        : sections.findLast(section => section.getBoundingClientRect().top <= 110)
+      setActive(current?.id ?? sections[0].id)
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
 
-    sections.forEach((section) => observer.observe(section))
-    return () => observer.disconnect()
-  }, [ids, offset])
+    schedule()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+    }
+  }, [ids])
 
   return active
 }

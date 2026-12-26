@@ -26,10 +26,10 @@ function Home() {
   return (
     <>
       <Hero />
-      <Projects featured />
       <About />
       <Skills />
       <Experience />
+      <Projects featured />
       <Certifications />
     </>
   )

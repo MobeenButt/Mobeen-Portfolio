@@ -21,11 +21,11 @@ Open the URL printed by Vite. Use `npm run lint` for ESLint, `npm run build` to 
 | --- | --- |
 | `/` | Home, About, Skills, Experience, Projects, Certifications and Services |
 | `/projects/` | Searchable project cards with category filters and project details. Additional projects appear first. |
-| `/contact/` | Contact details, local time in Lahore, social profiles and an email draft form |
+| `/contact/` | Contact details, local time in Lahore, social profiles and a contact form |
 
 Use Ctrl+K or Cmd+K to open quick navigation. Escape closes the menu or project details. The 3D pointer follows mouse movement on desktops. Touch devices, text input, forced colors and reduced-motion settings use native controls.
 
-The contact form validates the fields and opens a draft in the visitor’s email app using `mailto:`. The visitor sends the message there. The site has no mail server and stores no form submissions. An inquiry from a private project passes its project ID in the URL to prefill the subject.
+Create a Web3Forms access key for mobeen914butt@gmail.com and set VITE_WEB3FORMS_ACCESS_KEY in Vercel before building. Redeploy after changes. This key is public in the browser. Without it, the page shows an email link. An inquiry from a private project passes its project ID in the URL to prefill the subject.
 
 ## Content updates
 

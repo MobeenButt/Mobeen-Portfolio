@@ -3,6 +3,8 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { profile, projects, services } from '@/content'
 import { Availability, SocialLinks } from '../social-links'
 
+const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim()
+
 const timeFormat = new Intl.DateTimeFormat('en-US', {
   hour: 'numeric', minute: '2-digit', timeZone: profile.timezone,
 })
@@ -21,7 +23,7 @@ export function Contact() {
   const project = projects.find(item => item.id === params.get('project'))
   const service = services.find(item => item.id === params.get('service'))
   const [copyStatus, setCopyStatus] = useState('')
-  const [submitted, setSubmitted] = useState(false)
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
 
   async function copyAddress() {
     try {
@@ -32,7 +34,7 @@ export function Contact() {
     }
   }
 
-  function prepareEmail(event: FormEvent<HTMLFormElement>) {
+  async function sendEmail(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const form = event.currentTarget
     for (const field of form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')) {
@@ -40,11 +42,20 @@ export function Contact() {
     }
     if (!form.reportValidity()) return
 
-    const data = new FormData(form)
-    const subject = String(data.get('subject')).trim()
-    const body = `${String(data.get('message')).trim()}\r\n\r\n${data.get('name')}\r\n${data.get('email')}`
-    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-    setSubmitted(true)
+    if (!accessKey) return
+    setStatus('sending')
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), access_key: accessKey }),
+      })
+      if (!response.ok || !(await response.json()).success) throw new Error()
+      form.reset()
+      setStatus('sent')
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
@@ -65,22 +76,31 @@ export function Contact() {
           <div className="address"><MapPin size={20} /> {profile.location} <LocalTime /></div>
           <SocialLinks withLabels />
         </div>
-        <form className="panel message-form" onSubmit={prepareEmail} onInput={event => {
+        {accessKey ? (<form className="panel message-form" onSubmit={sendEmail} onInput={event => {
           const field = event.target
           if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) field.setCustomValidity('')
-          setSubmitted(false)
+          setStatus('idle')
         }}>
           <h2>Write a message</h2>
-          <label>Your name<input type="text" name="name" placeholder="Full name" autoComplete="name" maxLength={80} required /></label>
-          <label>Email address<input type="email" name="email" placeholder="you@example.com" autoComplete="email" maxLength={120} required /></label>
-          <label>Subject<input type="text" name="subject" defaultValue={project?.title ?? service?.title}
+          <label>Your name<input readOnly={status === 'sending'} type="text" name="name" placeholder="Full name" autoComplete="name" maxLength={80} required /></label>
+          <label>Email address<input readOnly={status === 'sending'} type="email" name="email" placeholder="you@example.com" autoComplete="email" maxLength={120} required /></label>
+          <label>Subject<input readOnly={status === 'sending'} type="text" name="subject" defaultValue={project?.title ?? service?.title}
             placeholder="What would you like to discuss?" maxLength={120} required /></label>
-          <label>Message<textarea rows={5} placeholder="Tell me a little more…" name="message" maxLength={1200} required /></label>
-          <button className="btn primary" type="submit">Open email draft <ArrowUpRight size={18} /></button>
-          <p role="status">{submitted
-            ? 'Send the draft in your email app. If it didn’t open, copy my address and message me directly.'
-            : 'You’ll review and send the message in your email app.'}</p>
-        </form>
+          <label>Message<textarea readOnly={status === 'sending'} rows={5} placeholder="Tell me a little more…" name="message" maxLength={1200} required /></label>
+          <button className="btn primary" type="submit" disabled={status === 'sending'}>
+            {status === 'sending' ? 'Sending…' : 'Send message'} <ArrowUpRight size={18} />
+          </button>
+          <p role="status">
+            {status === 'sent' && 'Message sent. Thank you!'}
+            {status === 'error' && 'Could not send. Please try again later or email me directly.'}
+          </p>
+          <small>Web3Forms processes your details to deliver this message.</small>
+        </form>) : (
+          <div className="panel message-form">
+            <h2>Write a message</h2>
+            <a className="btn primary" href={`mailto:${profile.email}`}>Email me <ArrowUpRight size={18} /></a>
+          </div>
+        )}
       </div>
     </section>
   )

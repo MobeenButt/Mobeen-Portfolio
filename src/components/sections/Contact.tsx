@@ -94,7 +94,7 @@ export function Contact() {
             {status === 'sent' && 'Message sent. Thank you!'}
             {status === 'error' && 'Could not send. Please try again later or email me directly.'}
           </p>
-          <small>Web3Forms processes your details to deliver this message.</small>
+          {status !== 'sent' && <small>Web3Forms processes your details to deliver this message.</small>}
         </form>) : (
           <div className="panel message-form">
             <h2>Write a message</h2>

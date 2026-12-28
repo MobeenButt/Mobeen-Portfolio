@@ -1,6 +1,6 @@
 # Mobeen Butt — Developer Portfolio
 
-[Portfolio](https://mobeenbutt.dev/) · [GitHub](https://github.com/MobeenButt) · [LinkedIn](https://www.linkedin.com/in/mobeen-butt/) · [Email](mailto:mobeen914butt@gmail.com)
+[Portfolio](https://mobeenbutt-portfolio.vercel.app/) · [GitHub](https://github.com/MobeenButt) · [LinkedIn](https://www.linkedin.com/in/mobeen-butt/) · [Email](mailto:mobeen914butt@gmail.com)
 
 A responsive React and TypeScript portfolio built with Vite. The default dark theme combines a near-black background, a soft orange and violet glow, off-white controls and sky-blue links. Visitors can switch to a light theme, and the site remembers their choice locally.
 
@@ -41,7 +41,7 @@ Create a Web3Forms access key for mobeen914butt@gmail.com and set VITE_WEB3FORMS
 
 Publish the contents of `dist/` at the domain root. Vite creates separate HTML entry points for the homepage, project gallery and contact page. A static host with directory indexes can serve them directly.
 
-When changing domains, update the HTML metadata, [sitemap](public/sitemap.xml) and [robots.txt](public/robots.txt).
+When changing domains, update the canonical links and metadata in all three HTML files, the [sitemap](public/sitemap.xml), [robots.txt](public/robots.txt), the [portfolio project link](src/content/projects.ts) and the link at the top of this README.
 
 ## License
 

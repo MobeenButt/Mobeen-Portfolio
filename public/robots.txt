@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mobeenbutt.dev/sitemap.xml
+Sitemap: https://mobeenbutt-portfolio.vercel.app/sitemap.xml

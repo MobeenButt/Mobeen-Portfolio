@@ -242,6 +242,6 @@ export const projects: Project[] = [
     ],
     tech: ['React 19', 'TypeScript 6', 'Tailwind CSS', 'Vite 8', 'Lenis'],
     sourceUrl: 'https://github.com/MobeenButt/Mobeen-Portfolio',
-    liveUrl: 'https://mobeenbutt.dev/',
+    liveUrl: 'https://mobeenbutt-portfolio.vercel.app/',
   },
 ]
